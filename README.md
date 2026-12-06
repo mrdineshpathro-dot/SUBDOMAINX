@@ -1,13 +1,10 @@
+<p align="center">
+  <img src="assets/subdomainx-logo.png" alt="SUBDOMAINX logo" width="180">
+</p>
+
 # SUBDOMAINX
 
 **Passive Subdomain Discovery & Asset Intelligence Aggregator**
-
-```text
-╔══════════════════════════════════════════════════════════╗
-║                   SUBDOMAINX v1.1.0                     ║
-║        Passive Subdomain Discovery & Intelligence        ║
-╚══════════════════════════════════════════════════════════╝
-```
 
 **Connect & support:** [GitHub](https://github.com/mrdineshpathro) ·
 [Instagram](https://www.instagram.com/mr_dineshpatro) ·
@@ -461,6 +458,7 @@ subdomainx/
 
 tests/                     340+ unit tests, all network mocked
 docs/                      architecture, sources, adding-source, logo prompt
+assets/                    SUBDOMAINX logo
 examples/                  domains.txt, config.example.toml
 ```
 
