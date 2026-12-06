@@ -7,7 +7,7 @@
 <p align="center"><strong>Passive Subdomain Discovery &amp; Asset Intelligence Aggregator</strong></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.1.1-22D3EE?style=for-the-badge&amp;logo=github" alt="Version 1.1.1">
+  <img src="https://img.shields.io/badge/version-1.1.2-22D3EE?style=for-the-badge&amp;logo=github" alt="Version 1.1.2">
   <img src="https://img.shields.io/badge/python-3.11%2B-34D399?style=for-the-badge&amp;logo=python&amp;logoColor=white" alt="Python 3.11+">
   <img src="https://img.shields.io/badge/license-MIT-8B5CF6?style=for-the-badge" alt="MIT License">
   <img src="https://img.shields.io/badge/passive-only-0EA5E9?style=for-the-badge" alt="Passive only">
@@ -65,6 +65,7 @@ defensive asset inventory, security assessments and OSINT research.
 | [⚡ Performance profiles](#performance-profiles) | [📁 Project layout](#project-layout) |
 | [🎨 GitHub logo prompt](#github-logo-prompt) | [🧪 Running the tests](#running-the-tests) |
 | [🛡️ Responsible use](#responsible-use--security-boundaries) | [🛠️ Troubleshooting](#troubleshooting) |
+| [🗺️ Upgrade roadmap](#upgrade-roadmap) | [📦 Requirements](#requirements) |
 
 ---
 
@@ -517,6 +518,7 @@ examples/                  domains.txt, config.example.toml
 - [📡 Sources](docs/sources.md)
 - [🧩 Adding a source](docs/adding-source.md)
 - [🎨 Logo prompt](docs/logo-prompt.md)
+- [🗺️ Upgrade roadmap](docs/roadmap.md)
 
 ---
 
@@ -587,6 +589,14 @@ destructive actions
 
 Enable `--debug`, or use `--log-format json --log-file scan.log`, for detailed
 diagnostics.
+
+---
+
+## Upgrade roadmap
+
+The approved plan for future SUBDOMAINX releases is documented in
+[`docs/roadmap.md`](docs/roadmap.md). It covers the path from `v1.2.0` reliability
+and automation improvements to the `v2.0.0` team platform.
 
 ---
 

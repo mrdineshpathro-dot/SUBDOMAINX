@@ -16,7 +16,7 @@ from __future__ import annotations
 
 from .branding import AUTHOR_HANDLE
 
-__version__ = "1.1.1"
+__version__ = "1.1.2"
 __author__ = AUTHOR_HANDLE
 __license__ = "MIT"
 

@@ -4,7 +4,7 @@ The exported document follows the documented SUBDOMAINX schema::
 
     {
       "tool": "SubdomainX",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "target": {"domain": "example.com"},
       "scan":  {"started_at": ..., "finished_at": ..., "duration_seconds": 23, "profile": ...},
       "statistics": {...},
