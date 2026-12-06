@@ -8,6 +8,7 @@ import json
 
 import pytest
 
+from subdomainx.branding import PROFILE_LINKS
 from subdomainx.models import (
     ActivityState,
     CDNClassification,
@@ -256,11 +257,22 @@ def test_terminal_reporter_renders_without_rich(monkeypatch, capsys):
     assert "api.example.com" in captured
     assert "SCAN STATISTICS" in captured
     assert "INTERESTING" in captured or "AUTHORIZED" in captured
+    for _label, url in PROFILE_LINKS:
+        assert url in captured
+    assert "[link=" not in captured
+
+
+def test_terminal_banner_uses_current_version(capsys):
+    from subdomainx import __version__
+
+    TerminalReporter(color=False).banner()
+    assert f"SUBDOMAINX v{__version__}" in capsys.readouterr().out
 
 
 def test_terminal_reporter_quiet_suppresses_output(capsys):
     reporter = TerminalReporter(color=False, quiet=True)
     reporter.emit("should not appear")
+    reporter.banner()
     assert capsys.readouterr().out == ""
 
 

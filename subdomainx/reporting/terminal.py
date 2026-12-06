@@ -10,8 +10,10 @@ SUBDOMAINX so output stays deterministic and testable.
 
 from __future__ import annotations
 
-from typing import Any, Dict, Iterable, List, Sequence
+from typing import Any, Dict, Iterable, List, Optional, Sequence
 
+from .. import __version__
+from ..branding import PROFILE_LINKS, PROJECT_NAME
 from ..models import (
     ConfidenceLabel,
     Host,
@@ -60,7 +62,7 @@ class TerminalReporter:
     # -- primitives --------------------------------------------------------
     def emit(self, text: str = "") -> None:
         """Print one line through rich (if available) or plain stdout."""
-        if self.quiet and text.strip():
+        if self.quiet:
             return
         if self.console is not None:
             self.console.print(text)
@@ -73,16 +75,23 @@ class TerminalReporter:
         self.emit(f"[dim]{title} {line}[/dim]" if title else f"[dim]{'─' * self.width}[/dim]")
 
     # -- header ------------------------------------------------------------
-    def banner(self, version: str = "1.0.0") -> None:
-        """Print the SUBDOMAINX banner."""
+    def banner(self, version: Optional[str] = None) -> None:
+        """Print the branded SUBDOMAINX banner and clickable profile links."""
         inner = self.width - 4
         top = "╔" + "═" * inner + "╗"
         bottom = "╚" + "═" * inner + "╝"
-        title = f"SUBDOMAINX v{version}"
+        title = f"{PROJECT_NAME} v{version or __version__}"
         subtitle = "Passive Subdomain Discovery & Intelligence"
         self.emit(f"[cyan]{top}[/cyan]")
         self.emit(f"[cyan]║[/cyan][bold]{title.center(inner)}[/bold][cyan]║[/cyan]")
         self.emit(f"[cyan]║[/cyan][dim]{subtitle.center(inner)}[/dim][cyan]║[/cyan]")
+        for label, url in PROFILE_LINKS:
+            line = f"  {label}: {url}"
+            padding = " " * max(0, inner - len(line))
+            self.emit(
+                f"[cyan]║[/cyan]  [bold]{label}:[/bold] "
+                f"[link={url}]{url}[/link]{padding}[cyan]║[/cyan]"
+            )
         self.emit(f"[cyan]{bottom}[/cyan]")
 
     def scan_header(self, target: str, mode: str, source_count: int) -> None:
@@ -422,10 +431,15 @@ def _safe_predicate(predicate, host: Host) -> bool:
 
 
 def _strip_markup(text: str) -> str:
-    """Remove rich markup tags from a string."""
-    import re
+    """Remove rich markup, including hyperlink tags, from a string."""
+    try:
+        from rich.text import Text
 
-    return re.sub(r"\[/?[a-z ]+/?\]", "", str(text))
+        return Text.from_markup(str(text)).plain
+    except Exception:  # pragma: no cover - rich is optional at runtime
+        import re
+
+        return re.sub(r"\[/?[a-zA-Z][^\]]*\]", "", str(text))
 
 
 def render_hosts_plain(hosts: Iterable[Host]) -> str:

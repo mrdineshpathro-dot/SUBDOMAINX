@@ -6,6 +6,7 @@ import json
 
 import pytest
 
+from subdomainx.branding import PROFILE_LINKS
 from subdomainx.cli import build_parser, main, run_scan
 from subdomainx.config import Config, load_config
 
@@ -83,11 +84,67 @@ def test_parser_accepts_all_documented_flags():
     assert args.format == "json"
 
 
-def test_list_sources_command(capsys):
+def test_list_sources_command_shows_branding(capsys):
     exit_code = main(["--list-sources", "--no-color"])
     assert exit_code == 0
     out = capsys.readouterr().out
     assert "crtsh" in out
+    assert "SUBDOMAINX v" in out
+    for _label, url in PROFILE_LINKS:
+        assert url in out
+
+
+def test_list_sources_quiet_suppresses_all_output(capsys):
+    assert main(["--list-sources", "--quiet"]) == 0
+    assert capsys.readouterr().out == ""
+
+
+def test_help_and_version_show_profile_links(capsys):
+    for flag in ("--help", "--version"):
+        with pytest.raises(SystemExit) as exc:
+            main([flag])
+        assert exc.value.code == 0
+        out = capsys.readouterr().out
+        for _label, url in PROFILE_LINKS:
+            assert url in out
+
+
+def test_scan_shows_branding_by_default(capsys):
+    exit_code = main(["example.com", "--sources", "crtsh", "--no-db", "--no-color"])
+    assert exit_code == 0
+    out = capsys.readouterr().out
+    assert "SUBDOMAINX v" in out
+    for _label, url in PROFILE_LINKS:
+        assert url in out
+
+
+def test_no_banner_hides_branding(capsys):
+    exit_code = main(
+        ["example.com", "--sources", "crtsh", "--no-db", "--no-color", "--no-banner"]
+    )
+    assert exit_code == 0
+    out = capsys.readouterr().out
+    assert "SUBDOMAINX v" not in out
+    assert all(url not in out for _label, url in PROFILE_LINKS)
+
+
+def test_interactive_no_banner_hides_profile_links(monkeypatch, capsys):
+    def stop(_prompt=""):
+        raise EOFError
+
+    monkeypatch.setattr("builtins.input", stop)
+    assert main(["--interactive", "--no-banner"]) == 0
+    out = capsys.readouterr().out
+    assert "SUBDOMAINX Interactive Mode" in out
+    assert all(url not in out for _label, url in PROFILE_LINKS)
+
+
+def test_database_json_output_stays_machine_readable(tmp_path, capsys):
+    db = tmp_path / "subdomainx.db"
+    assert main(["example.com", "--sources", "crtsh", "--db", str(db), "--quiet"]) == 0
+    assert main(["targets", "--db", str(db), "--format", "json"]) == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload[0]["domain"] == "example.com"
 
 
 def test_scan_writes_json(tmp_path, capsys, monkeypatch):
