@@ -4,10 +4,14 @@
 
 ```text
 ╔══════════════════════════════════════════════════════════╗
-║                    SUBDOMAINX v1.0                       ║
+║                   SUBDOMAINX v1.1.0                     ║
 ║        Passive Subdomain Discovery & Intelligence        ║
 ╚══════════════════════════════════════════════════════════╝
 ```
+
+**Connect & support:** [GitHub](https://github.com/mrdineshpathro) ·
+[Instagram](https://www.instagram.com/mr_dineshpatro) ·
+[Buy Me a Coffee](https://buymeacoffee.com/mrdineshpathro)
 
 SUBDOMAINX discovers, normalizes, validates, correlates, enriches, scores and
 exports subdomains for a target domain using **only publicly accessible,
@@ -34,9 +38,10 @@ AUTHENTICATION REQUIRED:  NONE
 10. [Configuration](#configuration)
 11. [Performance profiles](#performance-profiles)
 12. [Project layout](#project-layout)
-13. [Running the tests](#running-the-tests)
-14. [Responsible use & security boundaries](#responsible-use--security-boundaries)
-15. [Troubleshooting](#troubleshooting)
+13. [GitHub logo prompt](#github-logo-prompt)
+14. [Running the tests](#running-the-tests)
+15. [Responsible use & security boundaries](#responsible-use--security-boundaries)
+16. [Troubleshooting](#troubleshooting)
 
 ---
 
@@ -51,6 +56,11 @@ python subdomainx.py example.com
 ```
 
 There is nothing to configure: **no API keys, no accounts, no `.env` file.**
+
+Human-readable runs start with a branded banner containing clickable GitHub,
+Instagram and Buy Me a Coffee links. Use `--no-banner` to hide it. `--quiet`
+suppresses terminal output, and database commands using `--format json` remain
+machine-readable.
 
 ```bash
 # Deep passive run with DNS + HTTP + technology detection
@@ -178,6 +188,7 @@ subdomainx <history|new|removed|sources|stats|targets|show> <domain> [--db FILE]
 | `--output-profile minimal\|standard\|detailed` | terminal layout |
 | `--bugbounty` | authorized-research view |
 | `--quiet`, `--verbose`, `--debug` | verbosity |
+| `--no-banner` | hide the banner and profile links |
 | `--no-color` | disable colour |
 | `--log-format json` | structured JSON logging |
 | `--log-file FILE` | also write logs to a file |
@@ -436,6 +447,7 @@ requirements.txt
 
 subdomainx/
 ├── cli.py                 CLI, database commands, interactive & watch mode
+├── branding.py            project identity and public profile links
 ├── config.py              dataclass config + TOML loading + profiles
 ├── engine.py              pipeline orchestration
 ├── models.py              dataclasses (Host, ScanResult, SourceHealth, ...)
@@ -448,9 +460,19 @@ subdomainx/
 └── utils/                 http, logging, helpers
 
 tests/                     340+ unit tests, all network mocked
-docs/                      architecture, sources, adding-source
+docs/                      architecture, sources, adding-source, logo prompt
 examples/                  domains.txt, config.example.toml
 ```
+
+---
+
+## GitHub logo prompt
+
+A ready-to-copy prompt for generating an original SUBDOMAINX repository logo or
+GitHub avatar is available in [`docs/logo-prompt.md`](docs/logo-prompt.md).
+The design brief asks for a connected-node shield with a central **X**, a dark
+cybersecurity palette, and a mark that stays legible at 32×32 pixels. It also
+includes a negative prompt to avoid copied Octocat/GitHub artwork.
 
 ---
 

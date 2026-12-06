@@ -22,6 +22,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence
 
 from . import __version__
+from .branding import PROFILE_LINKS, PROJECT_NAME
 from .config import (
     FORMATS,
     OUTPUT_PROFILES,
@@ -53,7 +54,15 @@ SUBDOMAINX is a passive reconnaissance tool.  It never brute-forces, never
 exploits and never requires credentials or API keys.
 """
 
+EPILOG += "\nconnect & support:\n" + "\n".join(
+    f"  {label + ':':<17} {url}" for label, url in PROFILE_LINKS
+)
+
 BANNER_VERSION = __version__
+VERSION_TEXT = "\n".join(
+    [f"{PROJECT_NAME} {__version__}", "", "connect & support:"]
+    + [f"  {label}: {url}" for label, url in PROFILE_LINKS]
+)
 
 
 # ---------------------------------------------------------------------------
@@ -141,6 +150,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     output.add_argument("--bugbounty", action="store_true", help="authorized-research view")
     output.add_argument("--quiet", "-q", action="store_true", help="suppress console output")
+    output.add_argument(
+        "--no-banner",
+        action="store_true",
+        help="hide the branded banner and profile links",
+    )
     output.add_argument("--verbose", "-v", action="store_true", help="verbose logging")
     output.add_argument("--debug", action="store_true", help="debug logging")
     output.add_argument("--no-color", action="store_true", help="disable coloured output")
@@ -160,7 +174,7 @@ def build_parser() -> argparse.ArgumentParser:
     config.add_argument("--write-config", help="write an example config file and exit")
     config.add_argument("--import", dest="import_file", help="import a previous JSON export")
     config.add_argument("--interactive", action="store_true", help="run interactive mode")
-    config.add_argument("--version", action="version", version=f"SUBDOMAINX {__version__}")
+    config.add_argument("--version", action="version", version=VERSION_TEXT)
 
     return parser
 
@@ -207,6 +221,7 @@ def run_scan(args_list: Sequence[str]) -> int:
         color=config.output.color and not args.quiet,
         quiet=args.quiet,
     )
+    _show_banner(reporter, args)
 
     if args.list_sources:
         engine = Engine(config, logger=logger)
@@ -248,7 +263,6 @@ def run_scan(args_list: Sequence[str]) -> int:
         except Exception:  # noqa: BLE001 - the header must never break a scan
             source_count = 0
         label = ", ".join(targets[:3]) + ("..." if len(targets) > 3 else "")
-        reporter.banner(BANNER_VERSION)
         reporter.scan_header(label, _mode_label(config), source_count)
     try:
         for index, target in enumerate(targets, start=1):
@@ -342,6 +356,7 @@ def run_db_command(command: str, argv: Sequence[str]) -> int:
     parser.add_argument("host", nargs="?", help="host name (only used by 'show')")
     parser.add_argument("--db", default=None)
     parser.add_argument("--no-color", action="store_true")
+    parser.add_argument("--no-banner", action="store_true", help="hide the branded banner")
     parser.add_argument("--format", choices=("txt", "json"), default="txt")
     args = parser.parse_args(list(argv))
 
@@ -355,6 +370,8 @@ def run_db_command(command: str, argv: Sequence[str]) -> int:
     from .reporting.terminal import TerminalReporter
 
     reporter = TerminalReporter(color=not args.no_color)
+    if args.format == "txt":
+        _show_banner(reporter, args)
 
     try:
         if command == "targets" or (command in DB_COMMANDS and not args.domain):
@@ -440,7 +457,8 @@ def run_interactive(args_list: Sequence[str]) -> int:
     from .reporting.terminal import TerminalReporter
 
     reporter = TerminalReporter()
-    reporter.banner(BANNER_VERSION)
+    if "--no-banner" not in args_list:
+        reporter.banner(BANNER_VERSION)
     reporter.emit("")
     reporter.emit("[bold]SUBDOMAINX Interactive Mode[/bold]")
     reporter.emit("")
@@ -526,6 +544,12 @@ def run_interactive(args_list: Sequence[str]) -> int:
 # ---------------------------------------------------------------------------
 # helpers
 # ---------------------------------------------------------------------------
+
+
+def _show_banner(reporter, args: argparse.Namespace) -> None:  # noqa: ANN001
+    """Show branding for human-readable output without affecting quiet mode."""
+    if not getattr(args, "quiet", False) and not getattr(args, "no_banner", False):
+        reporter.banner(BANNER_VERSION)
 
 
 def _build_config(args: argparse.Namespace) -> Config:
@@ -721,7 +745,11 @@ def _list_sources(args_list: Sequence[str]) -> int:
     engine = Engine(config)
     from .reporting.terminal import TerminalReporter
 
-    reporter = TerminalReporter(color=not args.no_color)
+    reporter = TerminalReporter(
+        color=config.output.color and not args.quiet,
+        quiet=args.quiet,
+    )
+    _show_banner(reporter, args)
     reporter.list_sources(_catalog(engine))
     engine.close()
     return 0
