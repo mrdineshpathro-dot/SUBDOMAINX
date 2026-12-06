@@ -2,62 +2,115 @@
   <img src="assets/subdomainx-logo.png" alt="SUBDOMAINX logo" width="180">
 </p>
 
-# SUBDOMAINX
+<h1 align="center">SUBDOMAINX</h1>
 
-**Passive Subdomain Discovery & Asset Intelligence Aggregator**
+<p align="center"><strong>Passive Subdomain Discovery &amp; Asset Intelligence Aggregator</strong></p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/version-1.1.1-22D3EE?style=for-the-badge&amp;logo=github" alt="Version 1.1.1">
+  <img src="https://img.shields.io/badge/python-3.11%2B-34D399?style=for-the-badge&amp;logo=python&amp;logoColor=white" alt="Python 3.11+">
+  <img src="https://img.shields.io/badge/license-MIT-8B5CF6?style=for-the-badge" alt="MIT License">
+  <img src="https://img.shields.io/badge/passive-only-0EA5E9?style=for-the-badge" alt="Passive only">
+  <img src="https://img.shields.io/badge/API%20keys-none-10B981?style=for-the-badge" alt="No API keys required">
+</p>
+
+<p align="center">
+  ⭐ <a href="https://github.com/mrdineshpathro-dot/SUBDOMAINX">Star this project</a> ·
+  🐛 <a href="https://github.com/mrdineshpathro-dot/SUBDOMAINX/issues">Report an issue</a> ·
+  ☕ <a href="https://buymeacoffee.com/mrdineshpathro">Support the author</a>
+</p>
 
 **Connect & support:** [GitHub](https://github.com/mrdineshpathro) ·
 [Instagram](https://www.instagram.com/mr_dineshpatro) ·
 [Buy Me a Coffee](https://buymeacoffee.com/mrdineshpathro)
 
 SUBDOMAINX discovers, normalizes, validates, correlates, enriches, scores and
-exports subdomains for a target domain using **only publicly accessible,
-unauthenticated passive intelligence sources**.
+exports subdomains using **only publicly accessible, unauthenticated passive
+intelligence sources**. Built for authorized bug bounty reconnaissance,
+defensive asset inventory, security assessments and OSINT research.
 
-```text
-API KEYS REQUIRED:        NONE
-AUTHENTICATION REQUIRED:  NONE
-```
+> 🛡️ **Passive by design.** No brute forcing, exploitation, credential attacks,
+> CAPTCHA bypass or API keys.
+
+| 🔑 API keys | 🔐 Authentication | 💾 Storage | 🌐 Network |
+|---|---|---|---|
+| Not required | Not required | Local SQLite | Read-only public sources |
+
+---
+
+## Feature highlights
+
+| Feature | What you get |
+|---|---|
+| 🔭 **14 passive sources** | Certificate transparency, passive DNS, archives and URL observations with per-source health reporting. |
+| 🧹 **Smart normalization** | Canonical hostnames from URLs, wildcards, ports, IDN, casing and duplicate separators. |
+| 🌐 **DNS + HTTP intelligence** | A/AAAA/CNAME/MX/NS/TXT/CAA, DNSSEC, wildcard detection, HTTP metadata, TLS and ASN enrichment. |
+| 🧠 **Explainable scoring** | Transparent 0–100 confidence scores with the exact evidence behind every result. |
+| 🕰️ **History & change detection** | First/last seen, new and removed hosts, baseline comparison and watch mode. |
+| 📊 **Beautiful reporting** | Terminal dashboards plus TXT, CSV, JSON and a standalone offline HTML report. |
+| ⚡ **Flexible performance** | `fast`, `balanced` and `deep` profiles with concurrency, timeout, retry and rate-limit controls. |
+| 🔒 **Privacy-first** | No accounts, no secrets, no external database and no response-body storage. |
 
 ---
 
 ## Table of contents
 
-1. [Quick start](#quick-start)
-2. [What it does](#what-it-does)
-3. [Command reference](#command-reference)
-4. [Passive sources](#passive-sources)
-5. [Confidence scoring](#confidence-scoring)
-6. [Output formats](#output-formats)
-7. [Local database & history](#local-database--history)
-8. [Diff, baseline and watch mode](#diff-baseline-and-watch-mode)
-9. [Interactive mode](#interactive-mode)
-10. [Configuration](#configuration)
-11. [Performance profiles](#performance-profiles)
-12. [Project layout](#project-layout)
-13. [GitHub logo prompt](#github-logo-prompt)
-14. [Running the tests](#running-the-tests)
-15. [Responsible use & security boundaries](#responsible-use--security-boundaries)
-16. [Troubleshooting](#troubleshooting)
+| | |
+|---|---|
+| [🚀 Quick start](#quick-start) | [📡 Passive sources](#passive-sources) |
+| [🧠 What it does](#what-it-does) | [🎯 Confidence scoring](#confidence-scoring) |
+| [⌨️ Command reference](#command-reference) | [📊 Output formats](#output-formats) |
+| [🗄️ Local database & history](#local-database--history) | [🔁 Diff, baseline & watch mode](#diff-baseline-and-watch-mode) |
+| [🖥️ Interactive mode](#interactive-mode) | [⚙️ Configuration](#configuration) |
+| [⚡ Performance profiles](#performance-profiles) | [📁 Project layout](#project-layout) |
+| [🎨 GitHub logo prompt](#github-logo-prompt) | [🧪 Running the tests](#running-the-tests) |
+| [🛡️ Responsible use](#responsible-use--security-boundaries) | [🛠️ Troubleshooting](#troubleshooting) |
 
 ---
 
 ## Quick start
 
+### 🧰 Requirements
+
+- Python **3.11+**
+- Git
+- Internet access for passive sources and optional enrichment
+
+### 🐉 Kali Linux
+
+Kali Linux protects its system Python, so use a virtual environment:
+
 ```bash
+sudo apt update
+sudo apt install python3 python3-venv git
+
 git clone https://github.com/mrdineshpathro-dot/SUBDOMAINX.git
 cd SUBDOMAINX
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
 
 python subdomainx.py example.com
 ```
 
-There is nothing to configure: **no API keys, no accounts, no `.env` file.**
+### 📦 Standard installation
 
-Human-readable runs start with a branded banner containing clickable GitHub,
-Instagram and Buy Me a Coffee links. Use `--no-banner` to hide it. `--quiet`
-suppresses terminal output, and database commands using `--format json` remain
-machine-readable.
+```bash
+git clone https://github.com/mrdineshpathro-dot/SUBDOMAINX.git
+cd SUBDOMAINX
+python -m pip install -r requirements.txt
+
+python subdomainx.py example.com
+```
+
+Optional: install the `subdomainx` command globally inside your environment:
+
+```bash
+pip install .
+subdomainx example.com
+```
+
+### ▶️ First scans
 
 ```bash
 # Deep passive run with DNS + HTTP + technology detection
@@ -67,146 +120,141 @@ python subdomainx.py example.com --sources all --resolve --probe --tech
 python subdomainx.py example.com --bugbounty --resolve --probe \
     --output report.html --format html
 
-# Historical / database queries
-python subdomainx.py history example.com
-python subdomainx.py new example.com
-python subdomainx.py removed example.com
-python subdomainx.py sources example.com
-python subdomainx.py stats example.com
-
-# Compare against a previous export
-python subdomainx.py example.com --diff previous.json
-
-# Several targets
+# Several targets from a file
 python subdomainx.py --input domains.txt --resolve --probe
 ```
+
+> 💡 Human-readable runs start with a branded banner containing clickable
+> GitHub, Instagram and Buy Me a Coffee links. Use `--no-banner` to hide it.
+> `--quiet` suppresses terminal output, and database commands using
+> `--format json` remain machine-readable.
 
 ---
 
 ## What it does
 
 ```text
-Collection → Normalization → Validation → Deduplication → Source correlation
-→ DNS enrichment → HTTP enrichment → Technology detection → Cloud/CDN
-classification → Risk & confidence scoring → Interesting host identification
-→ Historical comparison → Export / reporting
+🛰️ Collection → 🧹 Normalization → ✅ Validation → 🧩 Deduplication
+→ 🔗 Source correlation → 🌐 DNS/HTTP enrichment → 🧠 Technology detection
+→ ☁️ Cloud/CDN classification → 🎯 Confidence scoring → 🕰️ History
+→ 📊 Export & reporting
 ```
 
-* **Collection** — 14 unauthenticated passive source adapters, executed
+- **🔭 Collection** — 14 unauthenticated passive source adapters, executed
   concurrently with per-source rate limiting.
-* **Normalization** — collapses URLs, ports, schemes, trailing dots, wildcard
+- **🧹 Normalization** — collapses URLs, ports, schemes, trailing dots, wildcard
   notation, uppercase, percent-encoding, duplicate separators and IDN into one
-  canonical hostname. Rejects `javascript:`, `data:`, `file:`, `localhost`,
-  IP literals and metadata addresses.
-* **Validation** — strict registrable-domain scope enforcement with correct
+  canonical hostname. Rejects `javascript:`, `data:`, `file:`, `localhost`, IP
+  literals and metadata addresses.
+- **✅ Validation** — strict registrable-domain scope enforcement with correct
   handling of `co.uk`, `com.au`, `co.in`, `org.uk`, … (`example.com.evil.com`
   and `fooexample.com` are rejected).
-* **Deduplication** — across case, trailing dot, scheme, port, wildcard
-  notation and source duplication, while preserving provenance.
-* **Correlation** — every host knows which sources saw it, how often, and when
+- **🧩 Deduplication** — across case, trailing dot, scheme, port, wildcard
+  notation and source duplication while preserving provenance.
+- **🔗 Correlation** — every host knows which sources saw it, how often and when
   it was first and last observed.
-* **DNS enrichment** — A, AAAA, CNAME, MX, NS, TXT, CAA, DNSSEC (optional),
+- **🌐 DNS enrichment** — A, AAAA, CNAME, MX, NS, TXT, CAA, optional DNSSEC,
   internal-looking detection and reliable wildcard detection.
-* **HTTP enrichment** — status, redirect chain, title, server, content type,
+- **🌐 HTTP enrichment** — status, redirect chain, title, server, content type,
   size, timing and TLS certificate metadata.
-* **Fingerprinting** — technology, CDN and cloud provider classification with
+- **🧠 Fingerprinting** — technology, CDN and cloud provider classification with
   explicit evidence and honest confidence levels.
-* **Scoring** — an explainable 0–100 confidence score plus a reconnaissance
+- **🎯 Scoring** — an explainable 0–100 confidence score plus reconnaissance
   priority ordering.
-* **History** — first seen / last seen, current vs historical, and change
+- **🕰️ History** — first seen / last seen, current vs historical and change
   detection between runs.
-* **Reporting** — terminal dashboard, JSON, CSV, TXT and a standalone offline
+- **📊 Reporting** — terminal dashboard, JSON, CSV, TXT and a standalone offline
   HTML report.
 
 ---
 
 ## Command reference
 
-```
+```text
 subdomainx <domain> [options]
 subdomainx <history|new|removed|sources|stats|targets|show> <domain> [--db FILE]
 ```
 
-### Targets
+### 🎯 Targets
 
 | Flag | Description |
 |---|---|
-| `domain` | root domain (positional) |
-| `--input FILE` | file with one domain per line (`#` comments allowed) |
-| `--scope FILE` | restrict results to the listed patterns (`*.example.com`) |
-| `--exclude FILE` | drop hosts matching the listed patterns |
+| `domain` | Root domain, positional |
+| `--input FILE` | File with one domain per line; `#` comments allowed |
+| `--scope FILE` | Restrict results to listed patterns such as `*.example.com` |
+| `--exclude FILE` | Drop hosts matching the listed patterns |
 
-### Discovery
+### 🔎 Discovery
 
 | Flag | Description |
 |---|---|
-| `--sources all` / `--sources crtsh,urlscan` | select sources |
-| `--list-sources` | show the source catalogue and exit |
-| `--filter REGEX` | keep only hosts matching the regex |
-| `--exclude-regex REGEX` | drop hosts matching the regex |
-| `--history` | include archive sources and mark historical hosts |
+| `--sources all` / `--sources crtsh,urlscan` | Select sources |
+| `--list-sources` | Show the source catalogue and exit |
+| `--filter REGEX` | Keep only hosts matching the regex |
+| `--exclude-regex REGEX` | Drop hosts matching the regex |
+| `--history` | Include archive sources and mark historical hosts |
 
-### Enrichment
+### 🌐 Enrichment
 
 | Flag | Description |
 |---|---|
 | `--resolve` / `--no-resolve` | DNS enrichment on/off |
 | `--probe` / `--no-probe` | HTTP probing on/off |
-| `--tech` | technology detection (implies HTTP probing) |
-| `--tls` | capture TLS certificate metadata |
-| `--asn` | enrich resolved IPs with public ASN metadata |
-| `--profile fast\|balanced\|deep` | performance profile |
+| `--tech` | Technology detection; implies HTTP probing |
+| `--tls` | Capture TLS certificate metadata |
+| `--asn` | Enrich resolved IPs with public ASN metadata |
+| `--profile fast\|balanced\|deep` | Performance profile |
 
-### Engine
-
-| Flag | Description |
-|---|---|
-| `--threads N` | global concurrency (default 10) |
-| `--timeout N` | per-request timeout in seconds (default 10) |
-| `--retries N` | retries per request (default 2) |
-| `--rate-limit SECONDS` | minimum interval between requests to one source |
-
-### Cache & storage
+### ⚙️ Engine
 
 | Flag | Description |
 |---|---|
-| `--cache` / `--no-cache` | enable/disable the local response cache |
-| `--cache-ttl SECONDS` | cache TTL (default 86400) |
-| `--clear-cache` | delete cached responses and exit |
-| `--db FILE` | SQLite path (default `subdomainx.db`) |
-| `--no-db` | do not write to the database |
+| `--threads N` | Global concurrency; default `10` |
+| `--timeout N` | Per-request timeout in seconds; default `10` |
+| `--retries N` | Retries per request; default `2` |
+| `--rate-limit SECONDS` | Minimum interval between requests to one source |
 
-### Output
-
-| Flag | Description |
-|---|---|
-| `--output FILE`, `-o` | write the report to a file |
-| `--format txt\|json\|csv\|html` | report format |
-| `--output-profile minimal\|standard\|detailed` | terminal layout |
-| `--bugbounty` | authorized-research view |
-| `--quiet`, `--verbose`, `--debug` | verbosity |
-| `--no-banner` | hide the banner and profile links |
-| `--no-color` | disable colour |
-| `--log-format json` | structured JSON logging |
-| `--log-file FILE` | also write logs to a file |
-
-### Diff & monitoring
+### 💾 Cache & storage
 
 | Flag | Description |
 |---|---|
-| `--diff FILE` / `--baseline FILE` | compare against a previous export |
-| `--watch` | rerun discovery periodically |
-| `--interval SECONDS` | watch interval (default 21600) |
+| `--cache` / `--no-cache` | Enable/disable the local response cache |
+| `--cache-ttl SECONDS` | Cache TTL in seconds; default `86400` |
+| `--clear-cache` | Delete cached responses and exit |
+| `--db FILE` | SQLite path; default `subdomainx.db` |
+| `--no-db` | Do not write to the database |
 
-### Misc
+### 📤 Output
 
 | Flag | Description |
 |---|---|
-| `--interactive` | menu driven mode |
-| `--import FILE` | load a previous JSON export |
-| `--config FILE` | load `config.toml` |
-| `--write-config FILE` | write an example configuration and exit |
-| `--version`, `--help` | version / help |
+| `--output FILE`, `-o` | Write the report to a file |
+| `--format txt\|json\|csv\|html` | Report format |
+| `--output-profile minimal\|standard\|detailed` | Terminal layout |
+| `--bugbounty` | Authorized-research view |
+| `--quiet`, `--verbose`, `--debug` | Verbosity |
+| `--no-banner` | Hide the banner and profile links |
+| `--no-color` | Disable colour |
+| `--log-format json` | Structured JSON logging |
+| `--log-file FILE` | Also write logs to a file |
+
+### 🔁 Diff & monitoring
+
+| Flag | Description |
+|---|---|
+| `--diff FILE` / `--baseline FILE` | Compare against a previous export |
+| `--watch` | Rerun discovery periodically |
+| `--interval SECONDS` | Watch interval; default `21600` |
+
+### 🧰 Misc
+
+| Flag | Description |
+|---|---|
+| `--interactive` | Menu-driven mode |
+| `--import FILE` | Load a previous JSON export |
+| `--config FILE` | Load `config.toml` |
+| `--write-config FILE` | Write an example configuration and exit |
+| `--version`, `--help` | Version / help |
 
 ---
 
@@ -216,18 +264,19 @@ subdomainx <history|new|removed|sources|stats|targets|show> <domain> [--db FILE]
 |---|---|---|---|
 | `crtsh` | Certificate Transparency | `otx` | AlienVault OTX passive DNS |
 | `certspotter` | CT issuance API | `threatminer` | OSINT passive DNS |
-| `hackertarget` | passive DNS | `threatcrowd` | OSINT (often offline) |
-| `rapiddns` | passive DNS | `anubis` | community dataset |
-| `dnsdumpster` | public DNS workflow | `subdomaincenter` | public API |
-| `bufferover` | passive DNS | `urlscan` | URL observations |
+| `hackertarget` | Passive DNS | `threatcrowd` | OSINT, often offline |
+| `rapiddns` | Passive DNS | `anubis` | Community dataset |
+| `dnsdumpster` | Public DNS workflow | `subdomaincenter` | Public API |
+| `bufferover` | Passive DNS | `urlscan` | URL observations |
 | `wayback` | Internet Archive CDX | `commoncrawl` | Common Crawl index |
 
-`securitytrails` and `virustotal` are registered but **never executed** because
-they require an API key — the health dashboard shows them as `UNSUPPORTED`.
+> ℹ️ `securitytrails` and `virustotal` are registered but **never executed**
+> because they require an API key. The health dashboard shows them as
+> `UNSUPPORTED`.
 
-See [`docs/sources.md`](docs/sources.md) for endpoints and honest caveats.
+See [docs/sources.md](docs/sources.md) for endpoints and honest caveats.
 
-### Source health dashboard
+### 📈 Source health dashboard
 
 ```text
 SOURCE HEALTH
@@ -251,20 +300,20 @@ failures, last HTTP status, average response time and last successful query.
 
 | Band | Score |
 |---|---|
-| VERY HIGH | 95–100 |
-| HIGH | 80–94 |
-| MEDIUM | 60–79 |
-| LOW | 30–59 |
-| VERY LOW | 0–29 |
+| 🟢 **VERY HIGH** | 95–100 |
+| 🟩 **HIGH** | 80–94 |
+| 🟨 **MEDIUM** | 60–79 |
+| 🟧 **LOW** | 30–59 |
+| 🟥 **VERY LOW** | 0–29 |
 
-Positive evidence: source diversity, certificate-transparency presence, high
-trust sources, resolving DNS, live HTTP, repeated historical sightings,
+**Positive evidence:** source diversity, certificate-transparency presence,
+high-trust sources, resolving DNS, live HTTP, repeated historical sightings and
 DNSSEC.
 
-Negative evidence: wildcard DNS matches, an uncorroborated single source,
-random-looking labels, historical-only evidence.
+**Negative evidence:** wildcard DNS matches, an uncorroborated single source,
+random-looking labels and historical-only evidence.
 
-Every score comes with the list of factors that produced it, e.g.
+Every score includes the factors that produced it:
 
 ```text
 +32 4 independent sources reported this host
@@ -284,22 +333,18 @@ python subdomainx.py example.com --output report.json --format json
 python subdomainx.py example.com --output report.html --format html
 ```
 
-* **TXT** — one host per line (`--output-profile detailed` adds score/label/category).
-* **CSV** — 24 columns including IP, CNAME, status, title, technology, CDN,
-  cloud, category, first/last seen.
-* **JSON** — the documented schema (`tool`, `version`, `target`, `scan`,
-  `statistics`, `source_health`, `changes`, `hosts`), importable again with
-  `--import`.
-* **HTML** — a single self-contained file (embedded CSS/JS, no external
-  resources) with overview cards, a sortable/filterable discovery table, source
-  performance, interesting hosts, changes, asset intelligence and a source
-  correlation graph.
+| Format | Best for |
+|---|---|
+| 📄 **TXT** | One host per line; `--output-profile detailed` adds score, label and category. |
+| 📑 **CSV** | 24 columns including IP, CNAME, status, title, technology, CDN, cloud, category and first/last seen. |
+| 🧾 **JSON** | Documented schema with `tool`, `version`, `target`, `scan`, `statistics`, `source_health`, `changes` and `hosts`; importable with `--import`. |
+| 🌐 **HTML** | Self-contained offline report with embedded CSS/JS, overview cards, sortable/filterable table, source performance, interesting hosts, changes, asset intelligence and a correlation graph. |
 
 ---
 
 ## Local database & history
 
-Everything is stored locally in `subdomainx.db` (SQLite, no server):
+Everything is stored locally in `subdomainx.db` using SQLite—no server required.
 
 ```bash
 python subdomainx.py history example.com   # first/last seen per host
@@ -311,15 +356,17 @@ python subdomainx.py targets               # every known target
 python subdomainx.py show example.com api.example.com
 ```
 
-Add `--format json` to any of them for machine-readable output.
+Add `--format json` to any database command for machine-readable output.
 
-Schema: `targets`, `hosts`, `sources`, `observations`, `dns_records`,
+**Schema:** `targets`, `hosts`, `sources`, `observations`, `dns_records`,
 `http_observations`, `tls_observations`, `technology`,
 `historical_observations`, `scan_runs`, `run_hosts`, `source_runs`, `errors`.
 
 ---
 
 ## Diff, baseline and watch mode
+
+### 📥 Compare against a baseline
 
 ```bash
 python subdomainx.py example.com --diff previous.json
@@ -341,8 +388,10 @@ UNCHANGED
 ```
 
 Changes are also detected **without** a baseline file: the previous run is read
-from `subdomainx.db` and compared host by host (DNS answers, CNAME, HTTP
-status, title, technology, sources, confidence).
+from `subdomainx.db` and compared host by host—DNS answers, CNAME, HTTP status,
+title, technology, sources and confidence.
+
+### 👀 Watch mode
 
 ```bash
 python subdomainx.py example.com --watch --interval 21600
@@ -390,8 +439,8 @@ Target domain: example.com
 
 ## Configuration
 
-`config.toml` in the working directory is picked up automatically
-(`--config` selects another file, `--write-config` writes an example).
+`config.toml` in the working directory is picked up automatically.
+Use `--config` to select another file or `--write-config` to write an example.
 Every value is optional.
 
 ```toml
@@ -429,9 +478,9 @@ No secrets are ever read or stored.
 
 | Profile | Behaviour |
 |---|---|
-| `fast` | passive discovery only (no DNS, no HTTP, no wildcard detection) |
-| `balanced` | passive + DNS + lightweight HTTP (default) |
-| `deep` | passive + DNS + HTTP + TLS + technology + DNSSEC + historical analysis |
+| ⚡ `fast` | Passive discovery only; no DNS, HTTP or wildcard detection. |
+| 🎯 `balanced` | Passive + DNS + lightweight HTTP; default. |
+| 🔬 `deep` | Passive + DNS + HTTP + TLS + technology + DNSSEC + historical analysis. |
 
 ---
 
@@ -456,34 +505,41 @@ subdomainx/
 ├── reporting/             terminal, json, csv, html
 └── utils/                 http, logging, helpers
 
-tests/                     340+ unit tests, all network mocked
+tests/                     349+ unit tests, all network mocked
 docs/                      architecture, sources, adding-source, logo prompt
 assets/                    SUBDOMAINX logo
 examples/                  domains.txt, config.example.toml
 ```
 
+### 📚 Additional documentation
+
+- [🏗️ Architecture](docs/architecture.md)
+- [📡 Sources](docs/sources.md)
+- [🧩 Adding a source](docs/adding-source.md)
+- [🎨 Logo prompt](docs/logo-prompt.md)
+
 ---
 
 ## GitHub logo prompt
 
-A ready-to-copy prompt for generating an original SUBDOMAINX repository logo or
-GitHub avatar is available in [`docs/logo-prompt.md`](docs/logo-prompt.md).
-The design brief asks for a connected-node shield with a central **X**, a dark
-cybersecurity palette, and a mark that stays legible at 32×32 pixels. It also
-includes a negative prompt to avoid copied Octocat/GitHub artwork.
+The repository logo lives at [`assets/subdomainx-logo.png`](assets/subdomainx-logo.png).
+A ready-to-copy prompt for regenerating an original SUBDOMAINX logo or GitHub
+avatar is available in [docs/logo-prompt.md](docs/logo-prompt.md).
+
+The design uses a connected-node shield with a central **X**, a dark
+cybersecurity palette and a mark that stays legible at 32×32 pixels.
 
 ---
 
 ## Running the tests
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 python -m pytest
 ```
 
 All tests are offline: HTTP is served by `FakeHTTPClient`, DNS by an in-memory
-stub resolver and SQLite by temporary files. **No test requires internet
-access.**
+stub resolver and SQLite by temporary files. **No test requires internet access.**
 
 ---
 
@@ -491,6 +547,9 @@ access.**
 
 SUBDOMAINX is intended for authorized bug bounty reconnaissance, defensive
 asset inventory, security assessments and OSINT research.
+
+> ⚠️ Only run SUBDOMAINX against domains you own or are explicitly authorized
+> to assess.
 
 The project explicitly **does not** implement:
 
@@ -503,18 +562,15 @@ evasion                      malware                   persistence
 destructive actions
 ```
 
-Additional guarantees:
+**Additional guarantees:**
 
-* Only read-only, publicly accessible endpoints are queried.
-* A fixed, honest `User-Agent` identifies the tool.
-* Per-source rate limiting is applied as a courtesy to upstream providers.
-* Only lightweight HTTP metadata is collected; response bodies are size-limited
-  and kept in memory only.
-* Cookie *names* may be recorded, never cookie values.
-* "Interesting" hosts describe reconnaissance priority, **not** vulnerabilities.
-
-Only run SUBDOMAINX against domains you own or are explicitly authorized to
-assess.
+- ✅ Only read-only, publicly accessible endpoints are queried.
+- ✅ A fixed, honest `User-Agent` identifies the tool.
+- ✅ Per-source rate limiting is applied as a courtesy to upstream providers.
+- ✅ Only lightweight HTTP metadata is collected; response bodies are
+  size-limited and kept in memory only.
+- ✅ Cookie *names* may be recorded, never cookie values.
+- ✅ “Interesting” hosts describe reconnaissance priority, **not vulnerabilities**.
 
 ---
 
@@ -522,23 +578,27 @@ assess.
 
 | Symptom | Cause / fix |
 |---|---|
-| All sources report `FAILED` | no outbound internet access, or a corporate proxy; check with `curl https://crt.sh` |
-| A source reports `RATE LIMITED` | the provider throttled us; wait, or raise `--rate-limit` |
-| `UNSUPPORTED` for a source | the source requires an API key, so SUBDOMAINX refuses to run it |
-| Results look out of scope | verify the target's registrable domain; use `--scope` to narrow further |
-| Everything is `HISTORICAL` | the host was only seen in archives; DNS/HTTP enrichment found nothing |
-| Database locked | another scan is running; use `--db` to point at a different file |
+| ❌ All sources report `FAILED` | No outbound internet access or a corporate proxy; check with `curl https://crt.sh`. |
+| 🐌 A source reports `RATE LIMITED` | The provider throttled requests; wait or raise `--rate-limit`. |
+| 🚫 `UNSUPPORTED` for a source | The source requires an API key, so SUBDOMAINX refuses to run it. |
+| 🎯 Results look out of scope | Verify the registrable domain; use `--scope` to narrow results. |
+| 🕰️ Everything is `HISTORICAL` | The host was only seen in archives; DNS/HTTP enrichment found nothing. |
+| 🔒 Database locked | Another scan is running; use `--db` to point at a different file. |
 
-Enable `--debug` (or `--log-format json --log-file scan.log`) for detailed
+Enable `--debug`, or use `--log-format json --log-file scan.log`, for detailed
 diagnostics.
 
 ---
 
 ## Requirements
 
-* Python 3.11+
-* `requests`, `dnspython`, `tldextract`, `beautifulsoup4`, `pydantic`, `rich`
+- Python **3.11+**
+- `requests`, `dnspython`, `tldextract`, `beautifulsoup4`, `pydantic`, `rich`, `idna`
 
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+---
+
+<p align="center"><strong>Built with 💙 by <a href="https://github.com/mrdineshpathro">@mrdineshpathro</a></strong></p>
